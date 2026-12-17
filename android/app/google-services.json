@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "822047928583",
+    "project_id": "medibook-fall26",
+    "storage_bucket": "medibook-fall26.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:822047928583:android:3581cb5cc17e30608155a2",
+        "android_client_info": {
+          "package_name": "com.ichep.medibook"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRvPGmHPMjNVKNACNlw2ajtTwNnvGHbXQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
