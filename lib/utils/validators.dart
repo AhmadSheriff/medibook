@@ -1,15 +1,32 @@
+import '../variant.dart';
+
 String? validatePatientName(String? v) {
-  throw UnimplementedError('TODO: implement validatePatientName');
+  if (v == null || v.trim().isEmpty) {
+    return "Enter patient name";
+  }
+  return null;
 }
 
 String? validatePhone(String? v) {
-  throw UnimplementedError('TODO: implement validatePhone');
+  if (v == null || v.trim().isEmpty) {
+    return "Enter phone number";
+  }
+  if (!RegExp('^$phonePrefix\\d{8}\$').hasMatch(v)) {
+    return 'Enter a phone number';
+  }
+  return null;
 }
 
 String? validateDate(String? v) {
-  throw UnimplementedError('TODO: implement validateDate');
+  if (v == null || v.trim().isEmpty) {
+    return "Choose date";
+  }
+  return null;
 }
 
 String? validateTime(String? v) {
-  throw UnimplementedError('TODO: implement validateTime');
+  if (v == null || v.trim().isEmpty) {
+    return "Choose time";
+  }
+  return null;
 }

@@ -3,23 +3,39 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../contract/services.dart';
 
 class FirebaseAuthService implements AuthService {
-  FirebaseAuthService({FirebaseAuth? auth});
+  FirebaseAuthService({FirebaseAuth? auth})
+      : _auth = auth ?? FirebaseAuth.instance;
+
+  final FirebaseAuth _auth;
 
   @override
-  String? get currentEmail => throw UnimplementedError('TODO: implement currentEmail');
+  String? get currentEmail => _auth.currentUser?.email;
 
   @override
-  Future<void> signIn(String email, String password) {
-    throw UnimplementedError('TODO: implement signIn');
+  Future<void> signIn(String email, String password) async {
+    try {
+      await _auth.signInWithEmailAndPassword(
+        email: email.trim(),
+        password: password,
+      );
+    } on FirebaseAuthException catch (e) {
+      throw AuthFailure(e.message ?? e.code);
+    }
   }
 
   @override
-  Future<void> register(String email, String password) {
-    throw UnimplementedError('TODO: implement register');
+  Future<void> register(String email, String password) async {
+    try {
+      // Firebase signs the new user in automatically on success.
+      await _auth.createUserWithEmailAndPassword(
+        email: email.trim(),
+        password: password,
+      );
+    } on FirebaseAuthException catch (e) {
+      throw AuthFailure(e.message ?? e.code);
+    }
   }
 
   @override
-  Future<void> signOut() {
-    throw UnimplementedError('TODO: implement signOut');
-  }
+  Future<void> signOut() => _auth.signOut();
 }

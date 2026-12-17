@@ -20,10 +20,28 @@ class Appointment {
   final String userEmail;
 
   Map<String, Object?> toMap() {
-    throw UnimplementedError('TODO: implement Appointment.toMap');
+    return {
+      'id': id,
+      'doctorId': doctorId,
+      'doctorName': doctorName,
+      'patientName': patientName,
+      'phone': phone,
+      'date': date,
+      'time': time,
+      'userEmail': userEmail,
+    };
   }
 
   factory Appointment.fromMap(Map<String, Object?> map) {
-    throw UnimplementedError('TODO: implement Appointment.fromMap');
+    return Appointment(
+      id: map['id'] as int?,
+      doctorId: map['doctorId'] as int,
+      doctorName: map['doctorName'] as String,
+      patientName: map['patientName'] as String,
+      phone: map['phone'] as String,
+      date: map['date'] as String,
+      time: map['time'] as String,
+      userEmail: map['userEmail'] as String,
+    );
   }
 }

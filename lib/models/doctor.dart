@@ -12,6 +12,11 @@ class Doctor {
   final String phone;
 
   factory Doctor.fromJson(Map<String, dynamic> json) {
-    throw UnimplementedError('TODO: implement Doctor.fromJson');
+    return Doctor(
+      id: json['id'] as int,
+      name: json['name'] as String,
+      city: (json['address'] as Map<String, dynamic>)['city'] as String,
+      phone: json['phone'] as String,
+    );
   }
 }
