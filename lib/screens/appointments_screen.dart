@@ -91,7 +91,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                   isThreeLine: true,
                   trailing: IconButton(
                     key: K.appointmentDelete(appointment.id!),
-                    icon: const Icon(Icons.delete_outline),
+                    icon: const Icon(Icons.delete_outline, color: Colors.red),
                     onPressed: () => _delete(appointment.id!),
                   ),
                 ),
